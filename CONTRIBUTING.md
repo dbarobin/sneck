@@ -8,6 +8,8 @@ xcodegen && open Sneck.xcodeproj              # the app
 scripts/build.sh                              # universal installers in build/out
 ```
 
+Everything the app is built from is in Git, and there are no third-party packages. The same commit and the same Xcode give an identical `Sneck.app` on any Mac; 0.1.0 is developed with Xcode 27.3. The dmg and zip around it contain dates, so their checksums differ each time.
+
 Run `xcodegen` again after adding or removing files. The project file is generated and not in Git.
 
 Some checks need a real Mac. This one changes seven settings for about a second each and puts them back:

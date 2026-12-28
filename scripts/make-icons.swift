@@ -32,5 +32,4 @@ func write(_ object: [String: Any], _ url: URL) throws {
 }
 try write(["images": images, "info": info], iconSet.appending(path: "Contents.json"))
 try write(["info": info], iconSet.deletingLastPathComponent().appending(path: "Contents.json"))
-try draw(1024, to: root.appending(path: "assets/logo/sneck-1024.png"))
 print("Drew \(images.count) icons")

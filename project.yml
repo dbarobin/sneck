@@ -19,7 +19,11 @@ settings:
     ENABLE_USER_SCRIPT_SANDBOXING: true
   configs:
     Debug: { ONLY_ACTIVE_ARCH: true }
-    Release: { ONLY_ACTIVE_ARCH: false, DEAD_CODE_STRIPPING: true }
+    Release:
+      ONLY_ACTIVE_ARCH: false
+      DEAD_CODE_STRIPPING: true
+      # Leaves out the paths of the object files, so the app is the same whatever folder it is built in.
+      OTHER_LDFLAGS: [$(inherited), -Xlinker, -S]
 targets:
   Sneck:
     type: application
