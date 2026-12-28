@@ -1,0 +1,78 @@
+name: Sneck
+options:
+  bundleIdPrefix: io.github.dbarobin
+  deploymentTarget: { macOS: "14.0" }
+  developmentLanguage: en
+  createIntermediateGroups: true
+packages:
+  SneckKit: { path: Packages/SneckKit }
+settings:
+  base:
+    # The only place the version is set.
+    MARKETING_VERSION: 0.1.0
+    CURRENT_PROJECT_VERSION: 1
+    SWIFT_VERSION: "6.0"
+    ARCHS: arm64 x86_64
+    # Signs to run locally. scripts/build.sh signs releases.
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_USER_SCRIPT_SANDBOXING: true
+  configs:
+    Debug: { ONLY_ACTIVE_ARCH: true }
+    Release: { ONLY_ACTIVE_ARCH: false, DEAD_CODE_STRIPPING: true }
+targets:
+  Sneck:
+    type: application
+    platform: macOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.dbarobin.sneck
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_APP_SANDBOX: false
+        ENABLE_HARDENED_RUNTIME: true
+        CODE_SIGN_ENTITLEMENTS: App/Sneck.entitlements
+    entitlements:
+      path: App/Sneck.entitlements
+      properties:
+        com.apple.security.automation.apple-events: true
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, zh-Hans]
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: Copyright © 2026 Robin Wen. MIT License.
+        NSAppleEventsUsageDescription: Sneck asks Finder to empty the Trash and controls Music or Spotify.
+        NSBluetoothAlwaysUsageDescription: Sneck connects and disconnects the headphones you choose.
+    dependencies:
+      - package: SneckKit
+        product: SneckKit
+      - package: SneckKit
+        product: SneckHelperProtocol
+      - target: SneckHelper
+        embed: true
+        codeSign: true
+        copy: { destination: wrapper, subpath: Contents/Library/HelperTools }
+  SneckHelper:
+    type: tool
+    platform: macOS
+    sources: [Helper]
+    settings:
+      base:
+        PRODUCT_NAME: io.github.dbarobin.sneck.helper
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.dbarobin.sneck.helper
+        PRODUCT_MODULE_NAME: SneckHelper
+        ENABLE_HARDENED_RUNTIME: true
+        SKIP_INSTALL: true
+    dependencies:
+      - package: SneckKit
+        product: SneckHelperProtocol
+schemes:
+  Sneck:
+    build: { targets: { Sneck: all } }
+    run: { config: Debug }
+    archive: { config: Release }
