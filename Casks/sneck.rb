@@ -1,7 +1,7 @@
 cask "sneck" do
   # Filled in by scripts/update-cask.sh once a release is published.
   version "0.1.0"
-  sha256 "edc27a2b784ea6d6febb1ec3a220dfa2c81c44404693f0608abc47d5f64d96bb"
+  sha256 "e2a27f4b02610439655311441a7ea9fa62a5c3eeb03187e38e7448e8f95e5e60"
 
   url "https://github.com/dbarobin/sneck/releases/download/v#{version}/Sneck-#{version}.dmg"
   name "Sneck"
