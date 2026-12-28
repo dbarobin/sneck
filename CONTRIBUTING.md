@@ -53,7 +53,7 @@ git commit -am "Release 0.2.0" && git tag v0.2.0
 git push origin main v0.2.0
 ```
 
-Pushing a `v*` tag builds the installers, creates a GitHub Release with `SHA256SUMS.txt`, and commits the new version and checksum to `Casks/sneck.rb`. To redo the last step by hand, run `scripts/update-cask.sh 0.2.0`.
+Write the release notes in `.github/release-notes/v0.2.0.md` before you tag; without that file, GitHub generates them. Pushing a `v*` tag builds the installers, creates a GitHub Release with `SHA256SUMS.txt`, and commits the new version and checksum to `Casks/sneck.rb`. To redo the last step by hand, run `scripts/update-cask.sh 0.2.0`.
 
 Releases are signed ad hoc. To sign with a Developer ID and notarize, add the repository secrets `APPLE_CERTIFICATE` (a base64 `.p12`), `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD` and `APPLE_TEAM_ID`.
 
