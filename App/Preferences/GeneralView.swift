@@ -28,7 +28,8 @@ struct GeneralView: View {
                     }
                     line
                     row(tr("general.language")) {
-                        Picker(tr("general.language"), selection: Binding(get: { preferences.language }, set: model.setLanguage)) {
+                        // A closure, because passing the method itself crashes the compiler of Xcode 26.6.
+                        Picker(tr("general.language"), selection: Binding(get: { preferences.language }, set: { model.setLanguage($0) })) {
                             Text(tr("general.system")).tag(AppLanguage.system)
                             Text(verbatim: "English").tag(AppLanguage.en)
                             Text(verbatim: "简体中文").tag(AppLanguage.zhHans)
