@@ -9,7 +9,8 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-latest
+    # Builds for both architectures. macos-latest can wait in the queue until GitHub gives up.
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v7
       - name: Check that the tag matches the version

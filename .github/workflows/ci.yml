@@ -24,7 +24,7 @@ jobs:
       - run: swift test --package-path Packages/SneckKit
 
   build:
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v7
       - run: brew install xcodegen
