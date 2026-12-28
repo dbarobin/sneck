@@ -8,7 +8,7 @@ xcodegen && open Sneck.xcodeproj              # the app
 scripts/build.sh                              # universal installers in build/out
 ```
 
-Everything the app is built from is in Git, and there are no third-party packages. The same commit and the same Xcode give an identical `Sneck.app` on any Mac; 0.1.0 is developed with Xcode 27.3. The dmg and zip around it contain dates, so their checksums differ each time.
+Everything the app is built from is in Git, and there are no third-party packages. With the same commit and the same Xcode, the Apple silicon code in `Sneck.app` comes out identical, byte for byte. The Intel code can differ in a few bytes, where the linker picks another copy of the same reference. The 0.1.0 release is built with Xcode 26.6 on GitHub Actions. The dmg and zip around it contain dates, so their checksums differ each time.
 
 Run `xcodegen` again after adding or removing files. The project file is generated and not in Git.
 
