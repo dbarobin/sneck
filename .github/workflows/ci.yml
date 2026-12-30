@@ -14,20 +14,18 @@ concurrency:
 
 jobs:
   test:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-latest, macos-26-intel]
-    runs-on: ${{ matrix.os }}
+    # Intel, because macos-latest can wait in the queue until GitHub gives up.
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v7
       - run: swift test --package-path Packages/SneckKit
 
   build:
+    # Builds for both architectures.
     runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v7
-      - run: brew install xcodegen
+      - run: scripts/install-xcodegen.sh
       - run: scripts/build.sh
       - uses: actions/upload-artifact@v7
         with:

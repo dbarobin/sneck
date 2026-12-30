@@ -8,6 +8,13 @@ permissions:
   contents: read
 
 jobs:
+  test:
+    # Intel, because macos-latest can wait in the queue until GitHub gives up.
+    runs-on: macos-26-intel
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test --package-path Packages/SneckKit
+
   build:
     # Builds for both architectures. macos-latest can wait in the queue until GitHub gives up.
     runs-on: macos-26-intel
@@ -15,8 +22,7 @@ jobs:
       - uses: actions/checkout@v7
       - name: Check that the tag matches the version
         run: scripts/version.sh --check "${GITHUB_REF_NAME#v}"
-      - run: brew install xcodegen
-      - run: swift test --package-path Packages/SneckKit
+      - run: scripts/install-xcodegen.sh
 
       # Without these secrets the app is signed ad hoc and not notarized.
       - name: Set up Apple signing
@@ -51,7 +57,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    needs: build
+    needs: [test, build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
