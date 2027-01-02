@@ -60,6 +60,7 @@ struct GeneralView: View {
                     line
                     row(tr("general.support"), caption: tr("donate.hint")) {
                         Button(tr("general.feedback")) { NSWorkspace.shared.open(Links.issues) }
+                        Button { NSWorkspace.shared.open(Links.sponsors) } label: { Label(tr("donate.sponsor"), systemImage: "heart") }
                         Button { NSWorkspace.shared.open(Links.donation) } label: { Label(tr("donate.action"), systemImage: "cup.and.saucer") }
                     }
                 }

@@ -202,6 +202,7 @@ final class AppModel {
 enum Links {
     static let repository = URL(string: "https://github.com/dbarobin/sneck")!
     static let issues = repository.appending(path: "issues")
+    static let sponsors = URL(string: "https://github.com/sponsors/dbarobin")!
     static let donation = URL(string: "https://ko-fi.com/robinwen")!
     static let license = repository.appending(path: "blob/main/LICENSE")
     static let latestRelease = URL(string: "https://api.github.com/repos/dbarobin/sneck/releases/latest")!
