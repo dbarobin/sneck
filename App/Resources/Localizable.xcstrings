@@ -605,13 +605,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Donate on Ko-fi"
+            "value" : "Ko-fi"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "前往 Ko-fi 捐赠"
+            "value" : "Ko-fi"
           }
         }
       }
@@ -622,13 +622,30 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sneck is free. If it helps you, you can buy the author a coffee."
+            "value" : "Sneck is free. If it helps you, you can support the author."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sneck 免费开源。如果它帮到了你，欢迎请作者喝杯咖啡。"
+            "value" : "Sneck 免费开源。如果它帮到了你，欢迎赞助作者。"
+          }
+        }
+      }
+    },
+    "donate.sponsor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub Sponsors"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub Sponsors"
           }
         }
       }

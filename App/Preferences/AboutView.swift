@@ -30,6 +30,7 @@ struct AboutView: View {
                 Button(tr("about.repository")) { NSWorkspace.shared.open(Links.repository) }
                 Button(tr("general.feedback")) { NSWorkspace.shared.open(Links.issues) }
                 Button(tr("about.licenseButton")) { NSWorkspace.shared.open(Links.license) }
+                Button { NSWorkspace.shared.open(Links.sponsors) } label: { Label(tr("donate.sponsor"), systemImage: "heart") }
                 Button { NSWorkspace.shared.open(Links.donation) } label: { Label(tr("donate.action"), systemImage: "cup.and.saucer") }
             }
             Text(verbatim: "Copyright © 2026 Robin Wen · " + tr("about.mit"))
