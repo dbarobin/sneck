@@ -6,7 +6,7 @@
 
 **Your Mac's settings, one click away.**
 
-[Download](#install) · [Donate](https://ko-fi.com/robinwen) · [简体中文](README_cn.md)
+[Download](#install) · [Sponsor](https://github.com/sponsors/dbarobin) · [Donate](https://ko-fi.com/robinwen) · [简体中文](README_cn.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/panel-en-dark.png">
@@ -74,7 +74,7 @@ Found a bug or missing a switch? [Open an issue](https://github.com/dbarobin/sne
 
 ## Support
 
-If Sneck saves you some trips to System Settings, you can [buy me a coffee on Ko-fi](https://ko-fi.com/robinwen).
+If Sneck saves you some trips to System Settings, you can [sponsor me on GitHub](https://github.com/sponsors/dbarobin) or [buy me a coffee on Ko-fi](https://ko-fi.com/robinwen).
 
 ## License
 

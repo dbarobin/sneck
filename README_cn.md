@@ -6,7 +6,7 @@
 
 **Mac 的常用设置，一拨即达。**
 
-[下载](#安装) · [捐赠](https://ko-fi.com/robinwen) · [English](README.md)
+[下载](#安装) · [赞助](https://github.com/sponsors/dbarobin) · [捐赠](https://ko-fi.com/robinwen) · [English](README.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/panel-zh-dark.png">
@@ -74,7 +74,7 @@ Sneck 没有账号，没有追踪。唯一的网络请求是你点击**检查更
 
 ## 支持
 
-如果 Sneck 帮你少跑了几趟系统设置，欢迎[在 Ko-fi 请我喝杯咖啡](https://ko-fi.com/robinwen)。
+如果 Sneck 帮你少跑了几趟系统设置，欢迎[在 GitHub 上赞助我](https://github.com/sponsors/dbarobin)，或[在 Ko-fi 请我喝杯咖啡](https://ko-fi.com/robinwen)。
 
 ## 许可协议
 
